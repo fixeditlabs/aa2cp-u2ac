@@ -1,0 +1,26 @@
+# Build artifacts and toolchains
+build/
+tools/
+*.o
+*.a
+*.elf
+
+# Certificates, private keys, and credentials (NEVER commit!)
+*.pem
+*.key
+*.crt
+*.p12
+*_rsa
+*_rsa.pub
+keys/
+
+# Proprietary vendor firmware, dumps, and personal logs
+backup*/
+stock/
+custom/
+dropbear/
+analysis/
+*.img
+*.bin
+*.log
+*.xml

@@ -1,0 +1,18 @@
+--- a/library/x509.c
++++ b/library/x509.c
+@@ -620,10 +620,13 @@
+     }
+ 
+     /*
+-     * Parse trailing 'Z' if present
++     * Parse trailing 'Z' or +/-HHMM timezone offset if present (e.g. Google Auto Link -0700)
+      */
+     if (1 == len && 'Z' == **p) {
+         (*p)++;
+         len--;
++    } else if (5 == len && ('+' == **p || '-' == **p)) {
++        (*p) += 5;
++        len -= 5;
+     }
+ 
+     /*
